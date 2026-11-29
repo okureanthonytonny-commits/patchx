@@ -8,6 +8,7 @@ Project: patchx (github.com/okureanthonytonny-commits/patchx). Code unchanged th
 - ~/ideas cleaned: patch-tool.md, paths-log-automation.md and workflow/coding-harness-decision.md removed (0ee6f7e); patchx row added to index.md (7ca3e05); progress.md entry added.
 - rec-tracker docs/ideas.md: paths automation entry removed (bf16952).
 - patchx: architecture.md and ideas.md moved into docs/; session summaries now live in session_summaries/.
+- patchx docs/ideas.md: added the earlier patch-tool design notes (progress-log hash, HEAD check, telemetry, ordered anchors).
 
 ## Direction settled
 - patchx wraps proven primitives (heredoc-style input, git); it does not replace them.
