@@ -54,3 +54,11 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 - Dependency: check the paths log before patching a path that may have moved (see Paths log section).
 - Gaps against the hand-run convention in Ledger's tone.md: near-miss hint on ABORT (invisible byte drift such as trailing spaces and curly quotes); an overwrite op (the convention falls back to full-file overwrite after two ABORTs); staged-diff check before commit.
 - File-only mode (undecided): an explicit `--no-git` flag that skips commit, push and gitignore checks, with SKIPPED judged against disk instead of HEAD, for directories that aren't repos.
+
+## Health checks (draft)
+- Purpose: catch anomalies on every run without printing full git status before and after. Silent when clean.
+- Starter checks: is this a git repo; which remote URL it points at, in one line, so the wrong repo is easy to spot; files changed outside this run and left uncommitted (e.g. .env); an untracked file that is not gitignored (e.g. .env).
+- Why dirty files matter: patchx commits only its own paths, so unrelated changes stay uncommitted without any notice.
+- End of run: print only what is still left over, not a full status.
+- Later, if needed: an expected-remote setting per project in the config. Anything beyond the starter checks is over-engineering for now.
+- Related: the `--no-git` file-only mode skips these checks.
