@@ -62,3 +62,10 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 - End of run: print only what is still left over, not a full status.
 - Later, if needed: an expected-remote setting per project in the config. Anything beyond the starter checks is over-engineering for now.
 - Related: the `--no-git` file-only mode skips these checks.
+
+## Earlier design notes (from the first patch-tool design)
+- Progress-log hash: on a successful commit, the hash is written into the progress entry (taken from the run payload). That entry is the log, so there is no separate patch log in the repo. git log stays the source of truth for changes made outside the tool.
+- HEAD consistency check: before appending, compare the hash in the last progress entry with the real HEAD. A mismatch is an ABORT that shows both hashes. Reconciling is manual; no auto-merge.
+- Telemetry: the tool's own run stats and self-diagnostics live outside any project repo (e.g. ~/.local/state/) and are never committed.
+- Ordered internal anchors: for anchor-range replace, below a span-size threshold two anchors (top, bottom) are enough. Above it, the caller supplies an ordered list of internal anchors that must each match once, in order, without overlap, which proves the interior is known and not only its edges. The check is fail-all or pass-all, and a rejected op is retried with the full list.
+- Link to the changelog design: the progress-log hash and the HEAD check overlap with the changelog hash question under Open questions.
