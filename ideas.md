@@ -46,3 +46,11 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 - The changelog and the paths log are both "write an entry with the commit hash after the commit succeeds". One shared post-commit log writer, configurable destination and row template.
 - Leaning: follow-up commit for the log entry (precedent in the draft: self-commit alongside, hash edits allowed after history rewrites). Still open under Open questions.
 - Scope for a first version: log patchx's own ops only; findings and approve later.
+
+## Origin: patch-tool.md (migrated from ~/ideas, 2026-11-29)
+- First scoped 2026-09-19 as a cross-project patch-delivery engine replacing ad-hoc heredoc scripts. Reframed the same day as a thin wrapper, since sed already covers semantic edits and anchor-bounded ranges (sed address ranges).
+- The value is anchor validation. sed doesn't check that an anchor matched exactly once, zero times, or out of order. patchx has exactly-once and all-or-nothing. Still open: an ordered, non-overlapping proof across ops in one file, and anchor-range replace.
+- Language split idea (unsettled): Python orchestrator plus validation schemas (Pydantic, so tightening scope is a schema edit), with bash for file and regex work. patchx is currently one Python file; revisit only if a schema layer grows.
+- Dependency: check the paths log before patching a path that may have moved (see Paths log section).
+- Gaps against the hand-run convention in Ledger's tone.md: near-miss hint on ABORT (invisible byte drift such as trailing spaces and curly quotes); an overwrite op (the convention falls back to full-file overwrite after two ABORTs); staged-diff check before commit.
+- File-only mode (undecided): an explicit `--no-git` flag that skips commit, push and gitignore checks, with SKIPPED judged against disk instead of HEAD, for directories that aren't repos.
