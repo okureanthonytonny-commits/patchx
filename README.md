@@ -100,7 +100,7 @@ network errors only; auth/rejected errors fail immediately.
 - Pushes to the current branch's upstream; no remote/branch options.
 - A shell-form argument starting with `-` is read as a flag; use json.
 - No txt-file input, no anchor-bounded replace, no progress-log hash
-  check yet. See `ideas.md`.
+  check yet. See `docs/ideas.md`.
 
 ## Tests
 
@@ -114,5 +114,5 @@ another copy of the script.
 
 ## Docs
 
-- [architecture.md](architecture.md) — how the file is laid out and why.
-- [ideas.md](ideas.md) — deferred features and open questions.
+- [architecture.md](docs/architecture.md) — how the file is laid out and why.
+- [ideas.md](docs/ideas.md) — deferred features and open questions.
