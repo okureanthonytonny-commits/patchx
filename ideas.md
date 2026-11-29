@@ -36,3 +36,13 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 2. text op format (.px)
 3. config with global and local context
 4. `patchx set`
+
+## Paths log and rename detection
+- Source: paths-log-automation.md (rec-tracker draft, 2026-09-19). paths.md is an append-only log of create/rename/delete rows, e.g. `old -> new [hash]` and `path Deleted [hash]`. Row format is a per-project convention, so it should be configurable, not hardcoded.
+- patchx performs the ops itself, so it knows create/rename/delete exactly for its own changes; no detection needed there. Needs `rename` and `delete` ops.
+- Out-of-band changes (made outside patchx) need detection: start with git's rename detection (`git diff -M`) plus content hash. Vector similarity only if those prove too weak.
+- Each run may check the repo for stale symlinks and names against the paths file and report findings with surrounding context, on the CLI or in a findings file if large.
+- `patchx approve [n]` applies a suggestion. An approval file can carry bulk rules (replace 'this_file.txt' with 'that_file.md') or a custom script/regex for complex cases; scripts run only on explicit approval, with a dry-run first.
+- The changelog and the paths log are both "write an entry with the commit hash after the commit succeeds". One shared post-commit log writer, configurable destination and row template.
+- Leaning: follow-up commit for the log entry (precedent in the draft: self-commit alongside, hash edits allowed after history rewrites). Still open under Open questions.
+- Scope for a first version: log patchx's own ops only; findings and approve later.
