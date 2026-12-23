@@ -117,6 +117,54 @@ class TestOps(PatchxCase):
         self.px("append", "notes.txt", "line2", "-m", "m")
         self.assertEqual(self.read("notes.txt"), "line1\nline2\n")
 
+    def test_append_adds_a_line_after_a_substring_in_head(self):
+        args = ("append", "seed.txt", "alp", "-m", "append line", "--no-push")
+        rc, out = self.px(*args)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("[1] WRITE ", out)
+        self.assertEqual(self.read("seed.txt"), "alpha\nbeta\nalp\n")
+        rc, out = self.px(*args)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("[1] SKIPPED", out)
+        self.assertEqual(self.local_count(), 2)
+        self.assertEqual(self.remote_count(), 1)
+
+    def test_append_ignores_partial_match_only_in_working_copy(self):
+        self.write("seed.txt", "alpha\nbeta\nfoobar\n")
+        rc, out = self.px("append", "seed.txt", "foo", "-m", "append line",
+                          "--no-push")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("COMMIT_ONLY", out)
+        self.assertEqual(self.read("seed.txt"), "alpha\nbeta\nfoobar\nfoo\n")
+
+    def test_append_matches_an_entire_multiline_block(self):
+        args = ("append", "seed.txt", "pha\nbeta\n", "-m", "append block",
+                "--no-push")
+        rc, out = self.px(*args)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(self.read("seed.txt"), "alpha\nbeta\npha\nbeta\n")
+        rc, out = self.px(*args)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("[1] SKIPPED", out)
+        self.assertEqual(self.local_count(), 2)
+
+    def test_append_recognizes_last_line_without_final_newline(self):
+        self.write("seed.txt", "heading\nfinal")
+        self.assertEqual(sh(self.work, "git", "commit", "-qam", "fixture").returncode, 0)
+        rc, out = self.px("append", "seed.txt", "final", "-m", "append line",
+                          "--dry-run", "--no-push")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("[1] SKIPPED", out)
+        self.assertEqual(self.read("seed.txt"), "heading\nfinal")
+
+    def test_append_can_commit_an_existing_uncommitted_block(self):
+        self.write("seed.txt", "alpha\nbeta\nfirst\nsecond\n")
+        rc, out = self.px("append", "seed.txt", "first\nsecond", "-m", "append block",
+                          "--no-push")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("[1] COMMIT_ONLY", out)
+        self.assertEqual(self.read("seed.txt"), "alpha\nbeta\nfirst\nsecond\n")
+
     def test_create(self):
         rc, out = self.px("create", "a/b.txt", "hello", "-m", "m")
         self.assertEqual(rc, 0, out)

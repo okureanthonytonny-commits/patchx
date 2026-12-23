@@ -37,7 +37,7 @@ the new file content (for `WRITE` only), and a reason (for `ABORT`).
 | Op | Required fields | Applies when |
 |---|---|---|
 | `replace` | file, old, new | `old` matches exactly once (regex optional) |
-| `append` | file, text | text not already present; file created if missing |
+| `append` | file, text | exact line block not already present; file created if missing |
 | `create` | file, text | file absent, or present with identical content |
 
 Adding an op means adding an entry to `REQ` and a branch in `plan_op()`.
@@ -60,8 +60,10 @@ of reporting `SKIPPED` forever.
 
 A replace counts as "already applied" when `new` is present and either
 `old` no longer matches or `new` itself contains `old`. With empty `new`,
-only `old` no longer matching counts. An append counts as applied by
-substring check on `text`.
+only `old` no longer matching counts. An append counts as applied when
+`text` matches a contiguous block of complete lines. A partial match
+within a line does not count; a complete last line counts even without a
+final newline. Empty append text remains a no-op on an existing file.
 
 ## Multi-op runs
 

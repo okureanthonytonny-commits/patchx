@@ -203,9 +203,15 @@ def plan_op(op, repo, overlay):
 
     if kind == "append":
         t = op["text"].rstrip("\n")
-        if head is not None and t in head:
+
+        def applied(text):
+            # Pad both edges so the first and last lines count, even without
+            # a final newline. Keep empty appends a no-op on existing files.
+            return text is not None and (not t or "\n" + t + "\n" in "\n" + text + "\n")
+
+        if applied(head):
             return "SKIPPED", None, "already applied"
-        if cur is not None and t in cur:
+        if applied(cur):
             return "COMMIT_ONLY", None, ""
         base = cur or ""
         sep = "" if (not base or base.endswith("\n")) else "\n"
