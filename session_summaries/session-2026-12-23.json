@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-23",
+  "head": "9975054",
+  "items": [
+    {"topics": ["contributing"], "tags": ["docs", "implementation"],
+     "conclusion": "Contributors comment on the issue and agree on the approach before opening a PR",
+     "refs": ["1b16417"]},
+    {"topics": ["summaries"], "tags": ["chore", "decision"],
+     "conclusion": "Session summaries will be numbered instead of dated",
+     "refs": ["#19"]}
+  ],
+  "next": ["Number the session summaries (#19)"]
+}
