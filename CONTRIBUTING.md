@@ -33,3 +33,6 @@ One file per session: `session_summaries/session-YYYY-MM-DD.json`
 Not built yet: there is no `session_summaries/index.json` (see [#14](https://github.com/okureanthonytonny-commits/patchx/issues/14)).
 
 At session start, read the latest summary, and read `conclusion` before `detail`.
+
+## Pull requests
+Before opening one, comment on the issue and agree on the approach.
