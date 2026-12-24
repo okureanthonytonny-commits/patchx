@@ -15,8 +15,7 @@ One file per session: `session_summaries/session-YYYY-MM-DD.json`
       "detail": "Optional: how it was found, what was tried",
       "refs": ["#9", "bbb680c"]
     }
-  ],
-  "next": ["Build the index generator"]
+  ]
 }
 ~~~
 
