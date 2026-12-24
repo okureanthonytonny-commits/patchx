@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-24",
+  "head": "7af1da5",
+  "items": [
+    {"topics": ["summaries"], "tags": ["chore", "implementation"],
+     "conclusion": "Removed next from the summary schema; open work lives in issues",
+     "refs": ["7af1da5"]},
+    {"topics": ["summaries"], "tags": ["docs", "decision"],
+     "conclusion": "Summary items link pushed commits or PR numbers in refs instead of repeating them",
+     "detail": "Amend, rebase and squash change hashes, so reference only what is on main. Not yet written into CONTRIBUTING.md"},
+    {"topics": ["summaries", "search"], "tags": ["feat", "idea"],
+     "conclusion": "A search tool over summaries is preferred to a stored index, which can drift",
+     "detail": "Continue next session; #14 and the Index section of CONTRIBUTING.md still assume index.json",
+     "refs": ["#14"]},
+    {"topics": ["summaries"], "tags": ["chore", "decision"],
+     "conclusion": "Session summaries will be numbered, as in session-0001.json, instead of dated",
+     "detail": "Zero-padded, date stays inside the file. Still to do: rename existing files, including this one, and update CONTRIBUTING.md",
+     "refs": ["#19"]}
+  ]
+}
