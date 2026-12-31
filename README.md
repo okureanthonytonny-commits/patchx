@@ -49,6 +49,17 @@ patchx --file ops.json
 Shell form is for one op, interactive use. Json is for several ops or
 scripted use.
 
+### Example
+
+~~~
+$ patchx --json '{"message":"conf: raise N","ops":[
+  {"op":"replace","file":"conf.sh","old":"N=4","new":"N=8"},
+  {"op":"append","file":".gitignore","text":".patches/"}]}'
+  [1] WRITE       replace conf.sh
+  [2] WRITE       append .gitignore
+WRITTEN (d3d66fd: conf: raise N) pushed to origin/main
+~~~
+
 ## Ops
 
 - `replace` — `old` must match exactly once; that match becomes `new`.
