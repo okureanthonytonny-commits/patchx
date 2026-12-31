@@ -108,7 +108,7 @@ network errors only; auth/rejected errors fail immediately.
 
 ## Known gaps
 
-Tracked as [issues](https://github.com/okureanthonytonny-commits/patchx/issues). Design ideas: [ideas.md](docs/ideas.md).
+Tracked as [issues](https://github.com/okureanthonytonny-commits/patchx/issues). Ideas: [issues labelled idea](https://github.com/okureanthonytonny-commits/patchx/issues?q=label%3Aidea).
 
 ## Tests
 
@@ -123,4 +123,4 @@ another copy of the script.
 ## Docs
 
 - [architecture.md](docs/architecture.md) — how the file is laid out and why.
-- [ideas.md](docs/ideas.md) — deferred features and open questions.
+- [ideas.md](docs/ideas.md) — pointer to the idea issues and the earlier full text.
