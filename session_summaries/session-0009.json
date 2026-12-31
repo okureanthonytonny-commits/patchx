@@ -1,0 +1,12 @@
+{
+  "date": "2027-01-01",
+  "head": "3fb9fd7",
+  "items": [
+    {"topics": ["ideas", "issues"], "tags": ["chore", "implementation"],
+     "conclusion": "The ideas.md migration is finished: the file is removed and issue references point to the old text",
+     "refs": ["#21", "90667a0", "3fb9fd7"]},
+    {"topics": ["output", "push"], "tags": ["docs", "implementation"],
+     "conclusion": "The landing line issue now records what is done and what is still open",
+     "refs": ["#10", "81f9190"]}
+  ]
+}
