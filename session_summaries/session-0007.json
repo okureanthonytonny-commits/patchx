@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "head": "2f00703",
+  "items": [
+    {"topics": ["contributing", "summaries"], "tags": ["docs", "implementation"],
+     "conclusion": "The summary refs rule is now in CONTRIBUTING.md",
+     "refs": ["d4d2f46"]},
+    {"topics": ["ideas", "issues"], "tags": ["chore", "implementation"],
+     "conclusion": "Ideas, including parked and undecided ones, now live in issues; ideas.md only points to them",
+     "detail": "Not every issue has to be implemented; weak ones get closed. Cleanup is left in #21.",
+     "refs": ["2f00703", "#20", "#21", "#22", "#23", "#24", "#25", "#26", "#27", "#28", "#29", "#30"]}
+  ]
+}
