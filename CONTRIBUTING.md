@@ -1,7 +1,7 @@
 # Contributing
 
 ## Session summaries
-One file per session: `session_summaries/session-YYYY-MM-DD.json`
+One file per session, numbered: `session_summaries/session-NNNN.json` (zero-padded; the date goes inside)
 
 ~~~
 {
