@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-31",
+  "head": "70dd02e",
+  "items": [
+    {"topics": ["summaries"], "tags": ["chore", "implementation"],
+     "conclusion": "Session summaries are now numbered; the old Markdown one is session-0001.md",
+     "refs": ["#19", "cd7259b", "70dd02e"]},
+    {"topics": ["ops"], "tags": ["feat", "idea"],
+     "conclusion": "A rename op is wanted; it is covered by the existing rename and delete issue",
+     "refs": ["#12"]},
+    {"topics": ["summaries", "search"], "tags": ["docs", "idea"],
+     "conclusion": "CONTRIBUTING.md still lacks the refs rule and its Index section still assumes index.json",
+     "refs": ["#14"]}
+  ]
+}
