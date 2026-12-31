@@ -123,4 +123,3 @@ another copy of the script.
 ## Docs
 
 - [architecture.md](docs/architecture.md) — how the file is laid out and why.
-- [ideas.md](docs/ideas.md) — pointer to the idea issues and the earlier full text.
