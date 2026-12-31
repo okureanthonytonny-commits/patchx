@@ -25,7 +25,7 @@ One file per session, numbered: `session_summaries/session-NNNN.json` (zero-padd
   - stage: `idea`, `diagnosis`, `decision`, `mitigation`, `implementation`, `fix`
 - `conclusion`: one line that makes sense on its own.
 - `detail`: optional. Read only when the conclusion isn't enough.
-- `refs`: issue numbers or commit hashes.
+- `refs`: issue numbers, PR numbers or commit hashes. Link only what is on `main`, instead of repeating it.
 - Task status lives in GitHub issues, not here.
 
 ## Index
