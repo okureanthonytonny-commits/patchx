@@ -79,9 +79,10 @@ are relative to the repo root.
 ## Run states
 
 Per op: `SKIPPED` (already in HEAD; the line says why), `COMMIT_ONLY` (on disk, not in
-HEAD), `WRITE`, `ABORT`. Per run: `WRITTEN (<hash>: <message>)`,
+HEAD), `WRITE`, `ABORT`. Per run: `WRITTEN (<hash>: <message>) pushed to <remote/branch>`
+(with `--no-push`: `not pushed, on <branch>`),
 `WRITTEN locally (...) but NOT pushed` (commit made, push failed),
-`PUSHED (<n> earlier commit(s))`, `SKIPPED`, or `ABORT: <reason>`.
+`PUSHED (<n> earlier commit(s)) to <remote/branch>`, `SKIPPED`, or `ABORT: <reason>`.
 Exit 0 for WRITTEN, PUSHED and SKIPPED; 1 for ABORT or a failed push.
 Re-running the same patch is safe, and resumes a failed push.
 

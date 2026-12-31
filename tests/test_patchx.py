@@ -69,6 +69,7 @@ class TestOps(PatchxCase):
         rc, out = self.px("replace", "seed.txt", "alpha", "ALPHA", "-m", "m1")
         self.assertEqual(rc, 0, out)
         self.assertIn("WRITTEN (", out)
+        self.assertIn("pushed to origin/main", out)
         self.assertEqual(self.read("seed.txt"), "ALPHA\nbeta\n")
         self.assertEqual(self.remote_count(), 2)
 
@@ -237,6 +238,7 @@ class TestGitHandling(PatchxCase):
         rc, out = self.px(*args, "--no-push")
         self.assertEqual(rc, 0, out)
         self.assertIn("WRITTEN (", out)
+        self.assertIn("not pushed, on main", out)
         self.assertEqual(self.remote_count(), 1)
         rc, out = self.px(*args)
         self.assertIn("PUSHED (1 earlier commit(s))", out)

@@ -69,10 +69,13 @@ ABORT        cannot apply (no match, several matches, file missing,
              bad input)
 
 run result:
-WRITTEN (<hash>: <message>)   a commit was made and pushed
+WRITTEN (<hash>: <message>)   pushed to <remote/branch>
+                              a commit was made and pushed
+WRITTEN (...) not pushed, on <branch>   commit made with --no-push
 WRITTEN locally (...) but NOT pushed   commit made, push failed (exit 1);
                               re-run the same command to push it
-PUSHED (<n> earlier commit(s))   nothing new to commit, earlier local
+PUSHED (<n> earlier commit(s))   to <remote/branch>
+                              nothing new to commit, earlier local
                               commits were pushed
 SKIPPED                       nothing to do
 ABORT: <reason>               nothing written
@@ -227,6 +230,15 @@ def plan_op(op, repo, overlay):
     return "COMMIT_ONLY", None, ""
 
 
+def current_branch(repo):
+    return git(repo, "branch", "--show-current").stdout.strip()
+
+
+def upstream(repo):
+    r = git(repo, "rev-parse", "--abbrev-ref", "@{u}")
+    return r.stdout.strip() if r.returncode == 0 else current_branch(repo)
+
+
 def push_with_retry(repo):
     start, delay = time.time(), 2
     while True:
@@ -312,9 +324,11 @@ def run(a):
                       "re-run to resume" % ahead)
             return 1
     if committed:
-        print("WRITTEN (%s)" % summary)
+        where = ("not pushed, on " + current_branch(repo) if a.no_push
+                 else "pushed to " + upstream(repo))
+        print("WRITTEN (%s) %s" % (summary, where))
     elif ahead:
-        print("PUSHED (%d earlier commit(s))" % ahead)
+        print("PUSHED (%d earlier commit(s)) to %s" % (ahead, upstream(repo)))
     else:
         print("SKIPPED")
     return 0

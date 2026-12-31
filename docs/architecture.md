@@ -88,6 +88,8 @@ overlay only after all ops pass.
   backoff: 2s base, 30s cap, 180s total. Each retry prints elapsed
   time. Any other error (auth, rejected, lock) fails immediately.
 - `--no-push` stops after the commit.
+- A successful run ends with `pushed to <remote/branch>`, or `not
+  pushed, on <branch>` with `--no-push`.
 
 ## Help system
 
