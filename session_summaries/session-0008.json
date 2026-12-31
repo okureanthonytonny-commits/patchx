@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "head": "16d1489",
+  "items": [
+    {"topics": ["ops", "ideas"], "tags": ["feat", "idea"],
+     "conclusion": "Plugin ops (patchx as a host for custom ops) is filed as an idea; still on the drawing board, no rules set",
+     "detail": "#31 was an accidental duplicate, closed as superseded; its open questions are in a comment on #32.",
+     "refs": ["#32", "#31"]}
+  ]
+}
