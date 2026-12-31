@@ -60,6 +60,9 @@ $ patchx --json '{"message":"conf: raise N","ops":[
 WRITTEN (d3d66fd: conf: raise N) pushed to origin/main
 ~~~
 
+patchx added its own push and branch output in
+[81f9190](https://github.com/okureanthonytonny-commits/patchx/commit/81f9190).
+
 ## Ops
 
 - `replace` — `old` must match exactly once; that match becomes `new`.

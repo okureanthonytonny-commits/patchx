@@ -1,10 +1,17 @@
 {
   "date": "2026-12-31",
-  "head": "16d1489",
+  "head": "b89d60f",
   "items": [
     {"topics": ["ops", "ideas"], "tags": ["feat", "idea"],
      "conclusion": "Plugin ops (patchx as a host for custom ops) is filed as an idea; still on the drawing board, no rules set",
      "detail": "#31 was an accidental duplicate, closed as superseded; its open questions are in a comment on #32.",
-     "refs": ["#32", "#31"]}
+     "refs": ["#32", "#31"]},
+    {"topics": ["output", "push"], "tags": ["feat", "implementation"],
+     "conclusion": "A successful run now prints the push status and branch",
+     "detail": "Covers part of #10; files touched and the push failure reason on one line are still open.",
+     "refs": ["81f9190", "#10"]},
+    {"topics": ["readme"], "tags": ["docs", "implementation"],
+     "conclusion": "README has a short multi-op example; no with vs without patchx comparison for now",
+     "refs": ["b89d60f"]}
   ]
 }
