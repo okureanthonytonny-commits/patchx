@@ -3,7 +3,7 @@
   "head": "70dd02e",
   "items": [
     {"topics": ["summaries"], "tags": ["chore", "implementation"],
-     "conclusion": "Session summaries are now numbered; the old Markdown one is session-0001.md",
+     "conclusion": "Session summaries are now numbered; the old Markdown one became session-0001",
      "refs": ["#19", "cd7259b", "70dd02e"]},
     {"topics": ["ops"], "tags": ["feat", "idea"],
      "conclusion": "A rename op is wanted; it is covered by the existing rename and delete issue",
