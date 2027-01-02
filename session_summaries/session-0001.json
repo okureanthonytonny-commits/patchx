@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "head": "d3fdcf7",
+  "items": [
+    {"topics": ["ideas"], "tags": ["docs", "implementation"],
+     "conclusion": "Design ideas, including the earlier patch-tool notes, were gathered into the repo's ideas file",
+     "refs": ["445c0d9", "323ad64", "dec96c7", "38980a7"]},
+    {"topics": ["docs"], "tags": ["chore", "implementation"],
+     "conclusion": "Design docs moved to docs/ and session summaries to session_summaries/",
+     "refs": ["edbcde3"]},
+    {"topics": ["scope"], "tags": ["feat", "decision"],
+     "conclusion": "patchx wraps proven primitives such as heredoc-style input and git; it does not replace them"},
+    {"topics": ["ops"], "tags": ["feat", "idea"],
+     "conclusion": "Block input uses id-delimited blocks, with SEARCH/REPLACE for replace and headers owning the content below",
+     "refs": ["#20"]},
+    {"topics": ["context"], "tags": ["feat", "decision"],
+     "conclusion": "Commits and context are independent: messages go to git, context to a changelog with the commit hash",
+     "refs": ["#23", "#30"]},
+    {"topics": ["context"], "tags": ["feat", "idea"],
+     "conclusion": "Context is optional, global or per commit with local overriding, and its schema is set per project",
+     "refs": ["#23"]},
+    {"topics": ["ops"], "tags": ["feat", "decision"],
+     "conclusion": "Auto-change plugins start as suggest-then-approve until a process proves repetitive"},
+    {"topics": ["errors"], "tags": ["feat", "idea"],
+     "conclusion": "Health checks stay silent when clean and cover repo, remote URL, and dirty or untracked files",
+     "refs": ["#11"]}
+  ]
+}
