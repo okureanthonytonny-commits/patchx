@@ -8,6 +8,5 @@
     {"topics": ["summaries"], "tags": ["chore", "decision"],
      "conclusion": "Session summaries will be numbered instead of dated",
      "refs": ["#19"]}
-  ],
-  "next": ["Number the session summaries (#19)"]
+  ]
 }

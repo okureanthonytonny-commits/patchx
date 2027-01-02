@@ -29,6 +29,5 @@
      "conclusion": "Session summaries are JSON with a generated index; no RAG for now",
      "detail": "Jevgrep may be tried later on a larger pile, such as Ledger's.",
      "refs": ["5a5c805"]}
-  ],
-  "next": ["Build the index generator"]
+  ]
 }
